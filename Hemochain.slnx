@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="Hemochain.vcxproj" />
+  <Project Path="Hemochain.vcxproj" Id="59353f4a-f869-4e45-bca0-a000c258e9d8" />
 </Solution>
