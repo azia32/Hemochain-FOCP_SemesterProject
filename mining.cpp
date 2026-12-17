@@ -1,18 +1,11 @@
 // mining.cpp
+// Proof-of-work: the nonce search. Owner: U.
+//
+// hashMeetsDifficulty is declared in mining.h and written in verify.cpp.
 
 #include <ctime>
 #include "mining.h"
 #include "chain.h"
-
-bool hashMeetsDifficulty(unsigned long long hash, int difficulty) {
-    // A 64-bit hash has 16 hex digits. Cut off the last (16 - difficulty)
-    // digits. If nothing is left, the first "difficulty" digits were all 0.
-    unsigned long long value = hash;
-    for (int i = 0; i < 16 - difficulty; i++) {
-        value = value / 16;
-    }
-    return value == 0;
-}
 
 unsigned long long findNonce(Block* block, double& seconds) {
     clock_t start = clock();
