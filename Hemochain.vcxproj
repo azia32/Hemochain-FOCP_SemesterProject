@@ -143,20 +143,26 @@
     <ClCompile Include="hash_stub.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="mempool.cpp" />
+    <ClCompile Include="merkle.cpp" />
+    <ClCompile Include="mining.cpp" />
     <ClCompile Include="storage.cpp" />
     <ClCompile Include="ui.cpp" />
     <ClCompile Include="verify.cpp" />
     <ClCompile Include="transaction.cpp" />
+    <ClCompile Include="wallet.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="chain.h" />
     <ClInclude Include="hash.h" />
     <ClInclude Include="mempool.h" />
+    <ClInclude Include="merkle.h" />
+    <ClInclude Include="mining.h" />
     <ClInclude Include="storage.h" />
     <ClInclude Include="transaction.h" />
     <ClInclude Include="types.h" />
     <ClInclude Include="ui.h" />
     <ClInclude Include="verify.h" />
+    <ClInclude Include="wallet.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

@@ -27,9 +27,6 @@
     <ClCompile Include="mempool.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="test_a.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="transaction.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -40,6 +37,15 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="verify.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="wallet.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="merkle.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="mining.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
@@ -66,6 +72,15 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="verify.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="mining.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="merkle.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="wallet.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

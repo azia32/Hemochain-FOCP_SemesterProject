@@ -33,9 +33,8 @@ Wallet makeWallet(const string& name, const string& address, int balance) {
     Wallet w;
     w.ownerName = name;
     w.address = address;
-    w.publicKey = 0;       // TODO (U): real key pair
-    w.privateKey = 0;
     w.balance = balance;
+    generateKeyPair(w);
     return w;
 }
 
@@ -72,7 +71,6 @@ void createWalletMenu(WalletList& wallets) {
     }
 
     Wallet w = makeWallet(name, address, balance);
-    // TODO (U): make the public and private key here
     if (addWalletToList(wallets, w)) {
         cout << "Wallet created." << endl;
     }
@@ -90,7 +88,12 @@ void createTransactionMenu(const WalletList& wallets, Mempool& pool, Statistics&
 
     Transaction tx = createTransaction(getNextTransactionId(pool), sender,
         receiver, amount, fee, note);
-    // TODO (U): sign the transaction with the sender's private key
+
+    // Sign the transaction with the sender's private key
+    if (!signTransaction(tx, wallets)) {
+        cout << "Transaction rejected: sender wallet does not exist." << endl;
+        return;
+    }
 
     string reason;
     if (!validateTransaction(tx, wallets, reason)) {
@@ -150,12 +153,10 @@ void mineBlock(Blockchain& chain, WalletList& wallets, Mempool& pool, Statistics
         createCoinbaseTransaction(getNextTransactionId(pool), minerAddress, chain.miningReward);
     block->txCount++;
 
-    // TODO (U): block->merkleRoot = computeMerkleRoot(block->transactions, block->txCount);
-    // TODO (U): start a timer
-    // TODO (U): loop: nonce++, hash the block, stop when the hash meets the difficulty
-    unsigned long long attempts = 1;   // TODO (U): count the real attempts
-    block->hash = calculateBlockHash(block);
-    // TODO (U): stop the timer and print the attempts and the time
+    block->merkleRoot = computeMerkleRoot(block->transactions, block->txCount);
+
+    double miningSeconds = 0;
+    unsigned long long attempts = findNonce(block, miningSeconds);
 
     addBlockToChain(chain, block);
     applyBlockToWallets(wallets, block);
@@ -164,10 +165,11 @@ void mineBlock(Blockchain& chain, WalletList& wallets, Mempool& pool, Statistics
     stats.totalTransactions += chosenCount;
     stats.totalAttempts += attempts;
     stats.totalFees += fees;
-    // TODO (U): stats.totalMiningSeconds += seconds;
+    stats.totalMiningSeconds += miningSeconds;
 
     cout << "Block " << block->index << " added with " << chosenCount
         << " transactions + 1 reward." << endl;
+    cout << "Mining took " << attempts << " attempts and " << miningSeconds << " seconds." << endl;
 }
 
 // The verifier, the tamper demo, saving, loading, the explorer, the statistics
@@ -218,6 +220,13 @@ int main() {
         }
         else if (choice == 9) {
             loadAll(chain, wallets, pool);
+            // Ensure default validators are restored if the loaded chain has none
+            if (chain.validatorCount == 0) {
+                cout << "No validators found in saved file. Restoring default validators." << endl;
+                addValidator(chain, "HOSP01");
+                addValidator(chain, "LAB01");
+                addValidator(chain, "BANK01");
+            }
         }
         else if (choice == 10) {
             showStatistics(stats, wallets);

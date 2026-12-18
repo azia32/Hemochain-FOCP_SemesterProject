@@ -15,16 +15,17 @@
 #include "verify.h"
 #include "chain.h"
 #include "transaction.h"
+#include "merkle.h"
+#include "wallet.h"
 using namespace std;
 
 // ---------------------------------------------------------------
-// Switches for the parts that U is still writing.
-// When U is done, change the switch to true and fill in the helper below.
-// While a switch is false, that check is skipped (and the report says so).
+// Switches for the parts that U has completed.
+// All checks are now enabled.
 // ---------------------------------------------------------------
-const bool CHECK_PROOF_OF_WORK = false;   // TODO (U): turn on when mining loops for the nonce
-const bool CHECK_MERKLE_ROOT = false;     // TODO (U): turn on when computeMerkleRoot exists
-const bool CHECK_SIGNATURES = false;      // TODO (U): turn on when signing exists
+const bool CHECK_PROOF_OF_WORK = true;    // mining loops for the nonce implemented
+const bool CHECK_MERKLE_ROOT = true;      // computeMerkleRoot implemented
+const bool CHECK_SIGNATURES = true;       // signing implemented
 
 // (c) Does the hash start with enough zeros?
 // Here one "zero" means one hex digit (4 bits) that is 0.
@@ -45,19 +46,12 @@ bool hashMeetsDifficulty(unsigned long long hash, int difficulty) {
 
 // (d) Does the Merkle root of the block match its transactions?
 bool merkleRootIsCorrect(const Block* block) {
-    (void)block;
-    // TODO (U): when computeMerkleRoot exists, use this line:
-    //   return block->merkleRoot == computeMerkleRoot(block->transactions, block->txCount);
-    return true;
+    return block->merkleRoot == computeMerkleRoot(block->transactions, block->txCount);
 }
 
 // (e) Is the signature of this transaction valid?
 bool signatureIsValid(const Transaction& tx, const WalletList& wallets) {
-    (void)tx;
-    (void)wallets;
-    // TODO (U): find the sender wallet, then check tx.signature with its public key
-    //   over transactionToString(tx).
-    return true;
+    return verifyTransactionSignature(tx, wallets);
 }
 
 // ---------------------------------------------------------------
