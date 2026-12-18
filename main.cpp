@@ -18,7 +18,11 @@
 #include "chain.h"
 #include "verify.h"      // H: verifyChain
 #include "storage.h"     // H: saveAll, loadAll
-#include "ui.h"          // H: menu, explorer, statistics, tamper demo, readLine, readInt
+#include "ui.h"  // H: menu, explorer, statistics, tamper demo, readLine, readInt
+#include "mining.h" //U: mine chain
+#include"merkle.h" //U: hash of merkle
+#include"hash.h" //U:Hash function
+#include"wallet.h" //U:Wallets
 using namespace std;
 
 // ---------------------------------------------------------------
